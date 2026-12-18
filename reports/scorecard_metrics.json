@@ -1,0 +1,173 @@
+{
+  "methode": "Grille de score : classes sur apprentissage, WoE, IV, régression logistique (variables significatives), points",
+  "echelle": {
+    "score_base": 600,
+    "cote_base_bons_pour_1_mauvais": 50,
+    "pdo": 20
+  },
+  "variables_retenues": [
+    "checking_status",
+    "credit_history",
+    "savings_status",
+    "employment_length",
+    "duration_months",
+    "other_installment_plans",
+    "housing",
+    "purpose",
+    "installment_rate"
+  ],
+  "variables_signe_incorrect_retirees": [],
+  "variables_retirees_non_significatives": [
+    {
+      "variable": "property_type",
+      "p_value": 0.697
+    },
+    {
+      "variable": "credit_amount",
+      "p_value": 0.179
+    }
+  ],
+  "coefficients": {
+    "checking_status": {
+      "beta": -0.795,
+      "p_value": 0.0
+    },
+    "credit_history": {
+      "beta": -0.715,
+      "p_value": 0.0008
+    },
+    "savings_status": {
+      "beta": -0.955,
+      "p_value": 0.0001
+    },
+    "employment_length": {
+      "beta": -0.89,
+      "p_value": 0.0006
+    },
+    "duration_months": {
+      "beta": -1.112,
+      "p_value": 0.0001
+    },
+    "other_installment_plans": {
+      "beta": -0.853,
+      "p_value": 0.0028
+    },
+    "housing": {
+      "beta": -0.871,
+      "p_value": 0.0041
+    },
+    "purpose": {
+      "beta": -0.786,
+      "p_value": 0.0167
+    },
+    "installment_rate": {
+      "beta": -1.776,
+      "p_value": 0.0032
+    }
+  },
+  "constante": -0.859,
+  "vif_max": 1.12,
+  "vif": {
+    "checking_status": 1.1,
+    "credit_history": 1.12,
+    "savings_status": 1.06,
+    "employment_length": 1.05,
+    "duration_months": 1.02,
+    "other_installment_plans": 1.07,
+    "housing": 1.03,
+    "purpose": 1.04,
+    "installment_rate": 1.03
+  },
+  "correlation_max_entre_woe": 0.23,
+  "information_value": {
+    "checking_status": {
+      "iv": 0.532,
+      "pouvoir": "fort"
+    },
+    "credit_history": {
+      "iv": 0.257,
+      "pouvoir": "moyen"
+    },
+    "savings_status": {
+      "iv": 0.245,
+      "pouvoir": "moyen"
+    },
+    "employment_length": {
+      "iv": 0.159,
+      "pouvoir": "moyen"
+    },
+    "duration_months": {
+      "iv": 0.139,
+      "pouvoir": "moyen"
+    },
+    "other_installment_plans": {
+      "iv": 0.131,
+      "pouvoir": "moyen"
+    },
+    "housing": {
+      "iv": 0.117,
+      "pouvoir": "moyen"
+    },
+    "purpose": {
+      "iv": 0.104,
+      "pouvoir": "moyen"
+    },
+    "property_type": {
+      "iv": 0.093,
+      "pouvoir": "faible"
+    },
+    "credit_amount": {
+      "iv": 0.037,
+      "pouvoir": "faible"
+    },
+    "installment_rate": {
+      "iv": 0.03,
+      "pouvoir": "faible"
+    },
+    "telephone": {
+      "iv": 0.019,
+      "pouvoir": "inutile"
+    },
+    "job": {
+      "iv": 0.019,
+      "pouvoir": "inutile"
+    },
+    "existing_credits": {
+      "iv": 0.001,
+      "pouvoir": "inutile"
+    },
+    "residence_years": {
+      "iv": 0.001,
+      "pouvoir": "inutile"
+    },
+    "dependents": {
+      "iv": 0.0,
+      "pouvoir": "inutile"
+    },
+    "other_debtors": {
+      "iv": 0.0,
+      "pouvoir": "inutile"
+    }
+  },
+  "apprentissage": {
+    "roc_auc": 0.8108,
+    "gini": 0.6216,
+    "ks": 0.4865
+  },
+  "validation": {
+    "roc_auc": 0.7909,
+    "gini": 0.5818,
+    "ks": 0.4881
+  },
+  "test": {
+    "roc_auc": 0.7601,
+    "gini": 0.5202,
+    "ks": 0.4548
+  },
+  "score_test": {
+    "min": 425,
+    "mediane": 519,
+    "max": 631
+  },
+  "statut": "prototype pédagogique sur données historiques (1994), non utilisable pour des décisions de crédit"
+}

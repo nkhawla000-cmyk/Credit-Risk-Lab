@@ -1,0 +1,153 @@
+{
+  "hypotheses": {
+    "ead": "montant du crédit (DM), sans amortissement",
+    "lgd": 0.45,
+    "pd": "PD de la classe, calibrée sur l'apprentissage"
+  },
+  "portefeuille_test": {
+    "n": 200,
+    "ead_total": 707676,
+    "el_total": 107137,
+    "el_en_pct_ead": 0.1514
+  },
+  "el_par_classe_test": {
+    "A": {
+      "n": 38,
+      "ead_total": 91775,
+      "pd": 0.05,
+      "el": 2065,
+      "el_en_pct_ead": 0.0225
+    },
+    "B": {
+      "n": 42,
+      "ead_total": 146054,
+      "pd": 0.092,
+      "el": 6047,
+      "el_en_pct_ead": 0.0414
+    },
+    "C": {
+      "n": 42,
+      "ead_total": 142987,
+      "pd": 0.261,
+      "el": 16794,
+      "el_en_pct_ead": 0.1174
+    },
+    "D": {
+      "n": 37,
+      "ead_total": 145577,
+      "pd": 0.467,
+      "el": 30593,
+      "el_en_pct_ead": 0.2102
+    },
+    "E": {
+      "n": 41,
+      "ead_total": 181283,
+      "pd": 0.633,
+      "el": 51638,
+      "el_en_pct_ead": 0.2848
+    }
+  },
+  "controle_el_vs_perte_observee_test": {
+    "el_prevue": 107137,
+    "perte_observee_meme_lgd": 132784,
+    "ratio_observe_sur_prevu": 1.239,
+    "ratio_ic95_bootstrap": [
+      0.985,
+      1.487
+    ],
+    "lecture": "La PD est calibrée sur le nombre de défauts, pas sur les montants : les mauvais payeurs du test ont en moyenne des crédits plus élevés, d'où une perte observée supérieure à l'EL. Si l'intervalle contient 1, l'écart n'est pas statistiquement significatif."
+  },
+  "sensibilite_lgd": {
+    "35 %": 83329,
+    "45 %": 107137,
+    "55 %": 130945
+  },
+  "stress_pd": {
+    "central": 107137,
+    "defavorable (PD x 1,5)": 160705,
+    "severe (PD x 2)": 192574
+  },
+  "politique_octroi": {
+    "choisie_sur_validation": "accepter A à B",
+    "validation": [
+      {
+        "politique": "accepter A",
+        "taux_acceptation": 0.2,
+        "taux_defaut_acceptes": 0.05,
+        "part_des_mauvais_evites": 0.967,
+        "cout_erreurs": 112.0
+      },
+      {
+        "politique": "accepter A à B",
+        "taux_acceptation": 0.39,
+        "taux_defaut_acceptes": 0.09,
+        "part_des_mauvais_evites": 0.883,
+        "cout_erreurs": 104.0
+      },
+      {
+        "politique": "accepter A à C",
+        "taux_acceptation": 0.585,
+        "taux_defaut_acceptes": 0.154,
+        "part_des_mauvais_evites": 0.7,
+        "cout_erreurs": 131.0
+      },
+      {
+        "politique": "accepter A à D",
+        "taux_acceptation": 0.78,
+        "taux_defaut_acceptes": 0.199,
+        "part_des_mauvais_evites": 0.483,
+        "cout_erreurs": 170.0
+      },
+      {
+        "politique": "accepter A à E",
+        "taux_acceptation": 1.0,
+        "taux_defaut_acceptes": 0.3,
+        "part_des_mauvais_evites": 0.0,
+        "cout_erreurs": 300.0
+      }
+    ],
+    "test": [
+      {
+        "politique": "accepter A",
+        "taux_acceptation": 0.19,
+        "taux_defaut_acceptes": 0.105,
+        "part_des_mauvais_evites": 0.933,
+        "cout_erreurs": 126.0
+      },
+      {
+        "politique": "accepter A à B",
+        "taux_acceptation": 0.4,
+        "taux_defaut_acceptes": 0.138,
+        "part_des_mauvais_evites": 0.817,
+        "cout_erreurs": 126.0
+      },
+      {
+        "politique": "accepter A à C",
+        "taux_acceptation": 0.61,
+        "taux_defaut_acceptes": 0.164,
+        "part_des_mauvais_evites": 0.667,
+        "cout_erreurs": 138.0
+      },
+      {
+        "politique": "accepter A à D",
+        "taux_acceptation": 0.795,
+        "taux_defaut_acceptes": 0.214,
+        "part_des_mauvais_evites": 0.433,
+        "cout_erreurs": 185.0
+      },
+      {
+        "politique": "accepter A à E",
+        "taux_acceptation": 1.0,
+        "taux_defaut_acceptes": 0.3,
+        "part_des_mauvais_evites": 0.0,
+        "cout_erreurs": 300.0
+      }
+    ],
+    "portefeuille_accepte_test": {
+      "n": 80,
+      "el": 8112,
+      "el_en_pct_ead": 0.0341
+    }
+  },
+  "statut": "illustration pédagogique : LGD et EAD sont des hypothèses, pas des mesures"
+}

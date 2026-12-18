@@ -19,6 +19,7 @@ data/*.csv
 models/*.joblib
 reports/test_predictions.csv
 reports/calibration_table.csv
+reports/scores_*.csv
 
 # OS and temporary
 *.log

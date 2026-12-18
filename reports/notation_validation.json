@@ -1,0 +1,218 @@
+{
+  "methode": "5 classes de risque par quintiles du score d'apprentissage ; PD par classe = taux de défaut observé en apprentissage",
+  "bornes_score_par_classe": {
+    "A": [
+      559.1,
+      null
+    ],
+    "B": [
+      532.3,
+      559.1
+    ],
+    "C": [
+      508.0,
+      532.3
+    ],
+    "D": [
+      483.9,
+      508.0
+    ],
+    "E": [
+      null,
+      483.9
+    ]
+  },
+  "pd_par_classe": {
+    "A": 0.05,
+    "B": 0.092,
+    "C": 0.261,
+    "D": 0.467,
+    "E": 0.633
+  },
+  "intervalle_confiance_95_pd": {
+    "A": [
+      0.023,
+      0.104
+    ],
+    "B": [
+      0.052,
+      0.157
+    ],
+    "C": [
+      0.19,
+      0.346
+    ],
+    "D": [
+      0.38,
+      0.556
+    ],
+    "E": [
+      0.544,
+      0.714
+    ]
+  },
+  "apprentissage": {
+    "A": {
+      "n": 121,
+      "defauts": 6,
+      "taux_defaut": 0.05,
+      "part_portefeuille": 0.202
+    },
+    "B": {
+      "n": 120,
+      "defauts": 11,
+      "taux_defaut": 0.092,
+      "part_portefeuille": 0.2
+    },
+    "C": {
+      "n": 119,
+      "defauts": 31,
+      "taux_defaut": 0.261,
+      "part_portefeuille": 0.198
+    },
+    "D": {
+      "n": 120,
+      "defauts": 56,
+      "taux_defaut": 0.467,
+      "part_portefeuille": 0.2
+    },
+    "E": {
+      "n": 120,
+      "defauts": 76,
+      "taux_defaut": 0.633,
+      "part_portefeuille": 0.2
+    }
+  },
+  "validation": {
+    "A": {
+      "n": 40,
+      "defauts": 2,
+      "taux_defaut": 0.05,
+      "part_portefeuille": 0.2,
+      "defauts_attendus": 2.0,
+      "p_value_binomial": 1.0,
+      "p_value_jeffreys": 0.449
+    },
+    "B": {
+      "n": 38,
+      "defauts": 5,
+      "taux_defaut": 0.132,
+      "part_portefeuille": 0.19,
+      "defauts_attendus": 3.5,
+      "p_value_binomial": 0.392,
+      "p_value_jeffreys": 0.19
+    },
+    "C": {
+      "n": 39,
+      "defauts": 11,
+      "taux_defaut": 0.282,
+      "part_portefeuille": 0.195,
+      "defauts_attendus": 10.2,
+      "p_value_binomial": 0.718,
+      "p_value_jeffreys": 0.37
+    },
+    "D": {
+      "n": 39,
+      "defauts": 13,
+      "taux_defaut": 0.333,
+      "part_portefeuille": 0.195,
+      "defauts_attendus": 18.2,
+      "p_value_binomial": 0.109,
+      "p_value_jeffreys": 0.954
+    },
+    "E": {
+      "n": 44,
+      "defauts": 29,
+      "taux_defaut": 0.659,
+      "part_portefeuille": 0.22,
+      "defauts_attendus": 27.9,
+      "p_value_binomial": 0.757,
+      "p_value_jeffreys": 0.366
+    }
+  },
+  "test": {
+    "A": {
+      "n": 38,
+      "defauts": 4,
+      "taux_defaut": 0.105,
+      "part_portefeuille": 0.19,
+      "defauts_attendus": 1.9,
+      "p_value_binomial": 0.118,
+      "p_value_jeffreys": 0.069
+    },
+    "B": {
+      "n": 42,
+      "defauts": 7,
+      "taux_defaut": 0.167,
+      "part_portefeuille": 0.21,
+      "defauts_attendus": 3.8,
+      "p_value_binomial": 0.103,
+      "p_value_jeffreys": 0.056
+    },
+    "C": {
+      "n": 42,
+      "defauts": 9,
+      "taux_defaut": 0.214,
+      "part_portefeuille": 0.21,
+      "defauts_attendus": 10.9,
+      "p_value_binomial": 0.599,
+      "p_value_jeffreys": 0.747
+    },
+    "D": {
+      "n": 37,
+      "defauts": 14,
+      "taux_defaut": 0.378,
+      "part_portefeuille": 0.185,
+      "defauts_attendus": 17.3,
+      "p_value_binomial": 0.325,
+      "p_value_jeffreys": 0.859
+    },
+    "E": {
+      "n": 41,
+      "defauts": 26,
+      "taux_defaut": 0.634,
+      "part_portefeuille": 0.205,
+      "defauts_attendus": 26.0,
+      "p_value_binomial": 1.0,
+      "p_value_jeffreys": 0.502
+    }
+  },
+  "ordre_des_classes_respecte": {
+    "apprentissage": true,
+    "validation": true,
+    "test": true
+  },
+  "inversions": {
+    "validation": [],
+    "test": []
+  },
+  "calibration_test": {
+    "defauts_attendus": 59.9,
+    "defauts_observes": 60,
+    "classes_rejetees_binomial_5pct": []
+  },
+  "discrimination": {
+    "apprentissage": {
+      "gini": 0.6217,
+      "ks": 0.4865
+    },
+    "validation": {
+      "gini": 0.5819,
+      "ks": 0.4881
+    },
+    "test": {
+      "gini": 0.52,
+      "ks": 0.4548,
+      "gini_ic95_bootstrap": [
+        0.3709,
+        0.6602
+      ]
+    }
+  },
+  "stabilite_psi": {
+    "classes_apprentissage_vs_validation": 0.0026,
+    "classes_apprentissage_vs_test": 0.0031,
+    "lecture": "PSI < 0,10 : stable ; 0,10 à 0,25 : à surveiller ; > 0,25 : instable"
+  },
+  "remarque": "Le jeu German Credit contient 30 % de mauvais payeurs par construction : les PD sont donc bien plus élevées que dans un portefeuille bancaire réel et devraient être recalibrées sur le taux de défaut observé de la banque."
+}

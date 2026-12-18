@@ -57,7 +57,7 @@ with right:
          "Prévision mauvais risque": [test["fp"], test["tp"]]},
         index=["Vrai bon risque", "Vrai mauvais risque"],
     )
-    st.dataframe(matrix, use_container_width=True)
+    st.dataframe(matrix, width="stretch")
 
 st.subheader("Comparaison sur validation (pas sur le test)")
 st.dataframe(
@@ -65,7 +65,7 @@ st.dataframe(
         {"modele": name, "seuil": candidate["seuil_validation"], **candidate["validation"]}
         for name, candidate in report["candidats_validation"].items()
     ]),
-    use_container_width=True,
+    width="stretch",
 )
 
 st.divider()
@@ -125,6 +125,47 @@ for title, filename in [
         st.image(str(path), width="stretch")
     else:
         st.info("Graphique absent : lance `python -m src.validation_avancee`.")
+
+st.divider()
+st.header("Version bancaire : grille de score, classes de risque et perte attendue")
+sc_path, nt_path, el_path = (REPORTS / "scorecard_metrics.json", REPORTS / "notation_validation.json",
+                             REPORTS / "perte_attendue.json")
+if sc_path.exists() and nt_path.exists() and el_path.exists():
+    sc_rep = json.loads(sc_path.read_text(encoding="utf-8"))
+    nt = json.loads(nt_path.read_text(encoding="utf-8"))
+    el = json.loads(el_path.read_text(encoding="utf-8"))
+    a, b, c, d = st.columns(4)
+    a.metric("Gini (test)", f"{nt['discrimination']['test']['gini']:.2f}")
+    b.metric("KS (test)", f"{nt['discrimination']['test']['ks']:.2f}")
+    c.metric("PSI classes (test)", f"{nt['stabilite_psi']['classes_apprentissage_vs_test']:.3f}")
+    d.metric("Défauts prévus / observés", f"{nt['calibration_test']['defauts_attendus']:.0f} / "
+             f"{nt['calibration_test']['defauts_observes']}")
+    st.subheader("Classes de risque")
+    rows = []
+    for g, pdg in nt["pd_par_classe"].items():
+        rows.append({"Classe": g, "Score": nt["bornes_score_par_classe"][g],
+                     "PD calibrée": f"{pdg:.1%}",
+                     "Défauts observés (test)": f"{nt['test'][g]['defauts']} / {nt['test'][g]['n']}",
+                     "EL en % de l'EAD (test)": f"{el['el_par_classe_test'][g]['el_en_pct_ead']:.1%}"})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    chart = REPORTS / "classes_risque.png"
+    if chart.exists():
+        st.image(str(chart), width="stretch")
+    grid_path = REPORTS / "grille_de_score.csv"
+    if grid_path.exists():
+        st.subheader("Grille de score (points par caractéristique)")
+        grid = pd.read_csv(grid_path)
+        st.dataframe(grid[["variable", "libelle", "taux_mauvais", "points"]], hide_index=True,
+                     width="stretch")
+    pol = el["politique_octroi"]
+    st.info(
+        f"Politique d'octroi choisie sur la validation : **{pol['choisie_sur_validation']}**. "
+        f"Perte attendue du portefeuille test : {el['portefeuille_test']['el_en_pct_ead']:.1%} de l'EAD "
+        f"(LGD supposée {el['hypotheses']['lgd']:.0%}, EAD = montant du crédit)."
+    )
+    st.caption("LGD et EAD sont des hypothèses : le jeu de données ne contient ni pertes réelles ni encours.")
+else:
+    st.info("Lance `python -m src.scorecard`, `python -m src.notation` puis `python -m src.perte_attendue`.")
 
 st.caption(
     "Limites : données anciennes et non représentatives des demandes actuelles, "

@@ -70,12 +70,43 @@ python -m src.explication_shap --n-explain 30
 python scripts/eda.py
 python scripts/eda_graphique.py
 python scripts/analyse_risque.py
+python -m src.scorecard
+python -m src.notation
+python -m src.perte_attendue
+python scripts/graphique_classes.py
+python scripts/generer_documentation.py
 python -m streamlit run app.py
 ```
 
 On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Commands are run from the repository **root**, not inside `src/`.
 
 **Publishing note:** `data/german.data`, the trained `models/*.joblib` and individual `reports/test_predictions.csv` are excluded from the public repository. They are generated locally. Images and aggregate JSON summaries in `reports/` show example outputs from the verified original run; regenerate all outputs on your own computer after obtaining the data. The dashboard requires aggregate metrics **and** local test predictions; it explains how to regenerate them if missing.
+
+<!-- BANQUE:DEBUT -->
+## Banking extension: scorecard, risk grades and expected loss
+
+The same 60/20/20 split is reused. Every design choice (bins, variables, grade cut-offs, PD per grade, approval policy) is made on the training or validation data only; the test set is used once, for control.
+
+- **Scorecard (WoE / IV):** 9 variables kept (IV ≥ 0.02 and p-value ≤ 0.05, max VIF 1.12), points scaled to 600 at 50:1 odds with PDO = 20.
+- **Discrimination:** Gini 0.622 (train), 0.582 (validation), **0.520 (test)**, 95% bootstrap CI [0.371; 0.660]; KS 0.455 (test).
+- **Stability:** PSI of the grade distribution 0.003 (train vs test, < 0.10 = stable).
+- **Calibration:** 59.9 expected vs 60 observed defaults on the test set; no grade rejected by the binomial test at 5%.
+
+| Grade | PD (train) | Test defaults | Test EL / EAD |
+|---|---:|---:|---:|
+| A | 5.0% | 4 / 38 | 2.2% |
+| B | 9.2% | 7 / 42 | 4.1% |
+| C | 26.1% | 9 / 42 | 11.7% |
+| D | 46.7% | 14 / 37 | 21.0% |
+| E | 63.3% | 26 / 41 | 28.5% |
+
+- **Expected loss (EL = PD × LGD × EAD):** LGD assumed at 45% (Basel foundation IRB value for senior unsecured exposures), EAD = credit amount. Test portfolio EL = 15.1% of exposure; stress PD × 1.5 and × 2 raise EL by 50% and 80%.
+- **Approval policy (chosen on validation):** accept grades A to B; on the test set 80 of 200 loans accepted, EL 3.4% of exposure.
+
+![Risk grades](reports/classes_risque.png)
+
+Full model documentation (French): [`docs/FICHE_MODELE.md`](docs/FICHE_MODELE.md). Reproduce with `python -m src.scorecard`, `python -m src.notation`, `python -m src.perte_attendue`, `python scripts/graphique_classes.py`, `python scripts/generer_documentation.py`.
+<!-- BANQUE:FIN -->
 
 ## Repo map
 
@@ -88,9 +119,14 @@ On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Commands are 
 | `scripts/eda.py` | Descriptive statistics and quintile summaries |
 | `scripts/eda_graphique.py` | Interactive duration and credit-amount visualizations |
 | `scripts/analyse_risque.py` | Exploratory credit-amount quintiles and chi-square independence test |
-| `app.py` | Streamlit dashboard displaying performance, SHAP, ROC and calibration |
+| `src/scorecard.py` | Banking scorecard: training-only binning, WoE, IV, significant-variable logistic regression, points |
+| `src/notation.py` | Risk grades A–E, PD per grade, Gini/KS with bootstrap CI, binomial and Jeffreys tests, PSI |
+| `src/perte_attendue.py` | Expected loss PD × LGD × EAD, LGD sensitivity, PD stress, validation-chosen approval policy |
+| `scripts/generer_documentation.py` | Generates `docs/FICHE_MODELE.md` and the banking README section from results |
+| `app.py` | Streamlit dashboard displaying performance, SHAP, ROC, calibration, scorecard, risk grades and expected loss |
 | `tests/` | Automated tests, including metric and data-format checks |
 | `docs/AUDIT_METHODOLOGIQUE.md` | Review findings, limitations and publication checklist |
+| `docs/FICHE_MODELE.md` | Model validation sheet (French) for the banking scorecard |
 
 ## SHAP and risk interpretation
 

@@ -1,0 +1,41 @@
+variable,classe,libelle,n_apprentissage,taux_mauvais,woe,points
+checking_status,A11,compte courant < 0 DM,167,0.467,-0.71,41
+checking_status,A12,compte courant 0 à 200 DM,154,0.39,-0.395,48
+checking_status,A13,compte courant >= 200 DM,36,0.278,0.085,59
+checking_status,A14,pas de compte courant,243,0.132,1.032,81
+credit_history,A31,crédits de cette banque tous remboursés,33,0.545,-1.016,36
+credit_history,A32,crédits en cours remboursés à temps,314,0.318,-0.081,55
+credit_history,A33,retards de paiement passés,58,0.362,-0.283,51
+credit_history,A34,compte critique ou crédits ailleurs,173,0.168,0.749,72
+credit_history,autres,autres (petites catégories regroupées),22,0.545,-1.014,36
+savings_status,A61,épargne < 100 DM,359,0.365,-0.287,49
+savings_status,A62,épargne 100 à 500 DM,69,0.333,-0.157,53
+savings_status,A63,épargne 500 à 1 000 DM,37,0.162,0.739,77
+savings_status,A64,épargne >= 1 000 DM,30,0.067,1.594,101
+savings_status,A65,épargne inconnue ou nulle,105,0.171,0.714,77
+employment_length,A71,sans emploi,32,0.5,-0.839,35
+employment_length,A72,emploi depuis moins d'1 an,103,0.427,-0.549,43
+employment_length,A73,emploi depuis 1 à 4 ans,213,0.291,0.046,58
+employment_length,A74,emploi depuis 4 à 7 ans,93,0.194,0.567,71
+employment_length,A75,emploi depuis 7 ans ou plus,159,0.252,0.243,63
+duration_months,"(-inf, 12.0]","(-inf, 12.0]",215,0.214,0.454,71
+duration_months,"(12.0, 15.0]","(12.0, 15.0]",44,0.227,0.35,68
+duration_months,"(15.0, 24.0]","(15.0, 24.0]",203,0.335,-0.157,52
+duration_months,"(24.0, 30.0]","(24.0, 30.0]",33,0.364,-0.297,47
+duration_months,"(30.0, inf]","(30.0, inf]",105,0.419,-0.516,40
+other_installment_plans,A141,autre crédit dans une banque,83,0.47,-0.723,39
+other_installment_plans,A142,autre crédit en magasin,32,0.438,-0.599,42
+other_installment_plans,A143,aucun autre crédit,485,0.262,0.191,62
+housing,A151,locataire,102,0.441,-0.608,42
+housing,A152,propriétaire,434,0.256,0.223,62
+housing,A153,logé gratuitement,64,0.375,-0.34,48
+purpose,A40,voiture neuve,147,0.34,-0.18,53
+purpose,A41,voiture d'occasion,64,0.188,0.597,70
+purpose,A42,mobilier ou équipement,102,0.333,-0.152,53
+purpose,A43,radio ou télévision,165,0.23,0.36,65
+purpose,A49,activité professionnelle,59,0.373,-0.327,49
+purpose,autres,autres (petites catégories regroupées),63,0.381,-0.36,49
+installment_rate,"(-inf, 1.5]","(-inf, 1.5]",78,0.244,0.275,71
+installment_rate,"(1.5, 2.5]","(1.5, 2.5]",142,0.261,0.193,67
+installment_rate,"(2.5, 3.5]","(2.5, 3.5]",94,0.298,0.006,57
+installment_rate,"(3.5, inf]","(3.5, inf]",286,0.336,-0.161,49
